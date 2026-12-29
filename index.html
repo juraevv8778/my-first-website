@@ -1,401 +1,415 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html>
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" 
-        content="width=device-width, initialscale=1.0">
-        <title>Влияние родителей на детей</title>
+        <title>German forever</title>
         <link rel="stylesheet"
         href="style.css">
         </head>
         <body>
-            
-<div class="bg-blob blob1"></div>
-<div class="bg-blob blob2"></div>
-<div class="bg-blob blob3"></div>
 
-<!-- ЭКРАН 1: ГЛАВНАЯ -->
+<!-- ПАНЕЛЬ СТАТИСТИКИ -->
+<div id="stats-panel" style="display: none;">
+    <div id="score-board">Очки: <span id="score">0</span></div>
+    <div class="progress-container">
+    </div>
+</div>
+
+<!-- ЭКРАН 1: Главная -->
 <div id="welcome-screen" class="screen">
-    <div class="glass-box">
-        <div class="hero-photo-wrapper">
-            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80" alt="Семья" class="hero-photo">
-        </div>
-        <h1>Как родители влияют на детей</h1>
-        <p class="subtitle">Семья — это первая школа жизни. Узнаем, как воспитание формирует личность, характер и будущее ребёнка.</p>
-        <button class="my-btn" onclick="showScreen('facts-screen')">Узнать больше →</button>
+    <h1>German Forever</h1>
+    <img src="pic.jpg" class="main-photo" alt="Foto">
+    <div id="score-board">Очки: <span id="score">0</span> </div>
+
+    <button class="my-btn" onclick="showScreen('catalog-screen'); document.getElementById('stats-panel').style.display='block';">Начать</button>
+</div>
+
+<!-- ЭКРАН 2: Каталог -->
+<div id="catalog-screen" class="screen hidden">
+    <h2>Каталог курсов</h2>
+    <p>Подготовка к DSD B1<br>Улучшение уровня до C1<br>Начальная подготовка</p>
+    <div class="button-group">
+        <button class="my-btn" onclick="showScreen('welcome-screen')">Назад</button>
+        <button class="my-btn" onclick="showScreen('categories-screen')">Далее</button>
     </div>
 </div>
 
-<!-- ЭКРАН 2: ФАКТЫ -->
-<div id="facts-screen" class="screen hidden">
-    <h2>Как именно влияют родители</h2>
-    <div class="cards">
-        <div class="card clickable" onclick="openFact('emotion')">
-            <div class="card-icon">🧠</div>
-            <h3>Эмоциональный интеллект</h3>
-            <p>Дети учатся распознавать и выражать эмоции, глядя на родителей.</p>
-        </div>
-        <div class="card clickable" onclick="openFact('selfesteem')">
-            <div class="card-icon">💬</div>
-            <h3>Самооценка</h3>
-            <p>Поддержка и похвала формируют уверенность в себе на всю жизнь.</p>
-        </div>
-        <div class="card clickable" onclick="openFact('study')">
-            <div class="card-icon">📚</div>
-            <h3>Отношение к учёбе</h3>
-            <p>Если родители читают и интересуются, ребёнок тоже любит знания.</p>
-        </div>
-        <div class="card clickable" onclick="openFact('social')">
-            <div class="card-icon">🤝</div>
-            <h3>Социальные навыки</h3>
-            <p>Пример общения в семье становится моделью поведения с другими.</p>
-        </div>
-        <div class="card clickable" onclick="openFact('health')">
-            <div class="card-icon">💪</div>
-            <h3>Физическое здоровье</h3>
-            <p>Привычки к спорту, питанию и режиму дня закладываются в семье.</p>
-        </div>
-        <div class="card clickable" onclick="openFact('values')">
-            <div class="card-icon">🧭</div>
-            <h3>Жизненные ценности</h3>
-            <p>Что родители считают важным — честность, доброту, трудолюбие — то и перенимает ребёнок.</p>
-        </div>
+<!-- ЭКРАН 3: Категории -->
+<div id="categories-screen" class="screen hidden">
+    <h2>Выберите категорию</h2>
+    <div class="category-list">
+        <button class="category-btn" onclick="openCategory('grammatik')">📚 Грамматика</button>
+        <button class="category-btn" onclick="openCategory('lexik')">🗣️ Лексика (20 уроков)</button>
+        <button class="category-btn" onclick="openCategory('sprechen')">🎤 Устная часть</button>
     </div>
     <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('welcome-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('ages-screen')">Далее →</button>
+        <button class="my-btn" onclick="showScreen('catalog-screen')">Назад</button>
+        <button class="my-btn" onclick="showScreen('contacts-screen')">Далее</button>
     </div>
 </div>
 
-<!-- ЭКРАН 3: ВОЗРАСТА -->
-<div id="ages-screen" class="screen hidden">
-    <h2>Влияние по возрастам</h2>
-    <div class="cards">
-        <div class="card clickable" onclick="openAge('age0')">
-            <div class="card-icon">👶</div>
-            <h3>0–3 года</h3>
-            <p>Формируется базовое доверие к миру. Важны тепло и забота.</p>
+<!-- ЭКРАН 4: ГРАММАТИКА -->
+<div id="grammatik-screen" class="screen hidden">
+    <h2>Грамматика</h2>
+    <div class="card-container">
+        <div class="lesson-card">
+            <h3>📖 Урок 1: Тест</h3>
+            <p>Проверьте свои знания артиклей.</p>
+            <button class="my-btn small-btn" onclick="showScreen('quiz-grammatik')">Пройти тест</button>
         </div>
-        <div class="card clickable" onclick="openAge('age3')">
-            <div class="card-icon">🧒</div>
-            <h3>3–7 лет</h3>
-            <p>Ребёнок копирует поведение взрослых. Родители — главный пример.</p>
+        <div class="lesson-card">
+            <h3>💡 Практика</h3>
+            <p>Закрепление материала по глаголам.</p>
+            <button class="my-btn small-btn" onclick="showScreen('practice-grammatik')">Начать</button>
         </div>
-        <div class="card clickable" onclick="openAge('age7')">
-            <div class="card-icon">👦</div>
-            <h3>7–12 лет</h3>
-            <p>Развивается самооценка и ответственность. Важна самостоятельность.</p>
-        </div>
-        <div class="card clickable" onclick="openAge('ageTeen')">
-            <div class="card-icon">🧑</div>
-            <h3>Подростки</h3>
-            <p>Нужны уважение к границам, доверие и поддержка.</p>
-        </div>
-        <div class="card clickable" onclick="openAge('age18')">
-            <div class="card-icon">🎓</div>
-            <h3>18–25 лет</h3>
-            <p>Становление взрослой личности. Поддерживайте выбор.</p>
-        </div>
-        <div class="card clickable" onclick="openAge('ageAdult')">
-            <div class="card-icon">🏡</div>
-            <h3>Взрослая жизнь</h3>
-            <p>Детский опыт влияет на свою семью и своих детей.</p>
-        </div>
-        </div>
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('facts-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('plusminus-screen')">Далее →</button>
     </div>
+    <button class="my-btn" onclick="showScreen('categories-screen')">Назад</button>
 </div>
 
-<!-- ЭКРАН 4: ПЛЮСЫ И МИНУСЫ -->
-<div id="plusminus-screen" class="screen hidden">
-    <h2>Положительное и отрицательное влияние</h2>
-    <div class="two-columns">
-        <div class="column good clickable-card" onclick="openPlusMinus('support')">
-            <h3>✅ Поддержка</h3>
-            <ul>
-                <li>Ребёнок чувствует себя в безопасности</li>
-                <li>Уверенность и высокая самооценка</li>
-                <li>Умение справляться с эмоциями</li>
-                <li>Здоровые отношения с другими</li>
-                <li>Мотивация учиться и расти</li>
-            </ul>
-            <p class="click-hint">Нажми, чтобы узнать больше →</p>
-        </div>
-        <div class="column bad clickable-card" onclick="openPlusMinus('risks')">
-            <h3>⚠️ Риски</h3>
-            <ul>
-                <li>Гиперопека ограничивает самостоятельность</li>
-                <li>Постоянная критика снижает самооценку</li>
-                <li>Ссоры в семье вызывают тревожность</li>
-                <li>Равнодушие приводит к замкнутости</li>
-                <li>Чрезмерные требования — к стрессу</li>
-            </ul>
-            <p class="click-hint">Нажми, чтобы узнать больше →</p>
-        </div>
+<!-- ЭКРАН 5: ЛЕКСИКА -->
+<div id="lexik-screen" class="screen hidden">
+    <h2>Лексика (20 уроков)</h2>
+    <div class="card-container" style="max-height: 60vh; overflow-y: auto;">
+        <div id="lexik-cards" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;"></div>
     </div>
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('ages-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('quotes-screen')">Далее →</button>
-    </div>
+    <button class="my-btn" onclick="showScreen('categories-screen')">Назад</button>
 </div>
 
-<!-- ЭКРАН 5: ЦИТАТЫ -->
-<div id="quotes-screen" class="screen hidden">
-    <h2>Цитаты и исследования</h2>
-    <div class="quote-box">
-        <p class="quote-text">«Ребёнок учится тому, что видит у себя в дому: родители — пример ему»</p>
-        <p class="quote-author">— Народная мудрость</p>
+<!-- ЭКРАН 6: УСТНАЯ ЧАСТЬ -->
+<div id="sprechen-screen" class="screen hidden">
+    <h2>Устная часть (Рассказы)</h2>
+    <div class="card-container">
+        <div class="lesson-card">
+            <h3>📖 Рассказ 1: Meine Familie</h3>
+            <p>Прочитайте текст и ответьте на вопросы.</p>
+            <button class="my-btn small-btn" onclick="showScreen('story-screen')">Читать</button>
+        </div>
+        <div class="lesson-card">
+            <h3>💡 Практика</h3>
+            <p>Аудирование и повторение.</p>
+            <button class="my-btn small-btn" onclick="showScreen('practice-sprechen')">Начать</button>
+        </div>
     </div>
-    <div class="quote-box">
-        <p class="quote-text">«Дети не слушают своих родителей, они наблюдают за ними»</p>
-        <p class="quote-author">— Лев Толстой</p>
-    </div>
-    <div class="fact-box">
-        <h3>📊 Интересный факт</h3>
-        <p>Дети, с которыми родители много разговаривают с рождения, к 3 годам знают в 2–3 раза больше слов.</p>
-    </div>
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('plusminus-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('mistakes-screen')">Далее →</button>
-    </div>
+    <button class="my-btn" onclick="showScreen('categories-screen')">Назад</button>
 </div>
 
-<!-- ЭКРАН 6: ОШИБКИ -->
-<div id="mistakes-screen" class="screen hidden">
-    <h2>Частые ошибки родителей</h2>
-    <div class="mistakes-list">
-        <div class="mistake-item">
-            <span class="mistake-icon">❌</span>
-            <div>
-                <h3>Гиперопека</h3>
-                <p>Ребёнок не учится самостоятельности. Давайте простые поручения и право выбора.</p>
-            </div>
+<!-- ЭКРАН 7: ТЕСТ ПО ГРАММАТИКЕ -->
+<div id="quiz-grammatik" class="screen hidden">
+    <h2>Мини-тест: Артикли</h2>
+    <div class="quiz-box">
+        <p class="question">Выберите правильный артикль для слова <b>Mädchen</b>:</p>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(this, false)">Der</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">Die</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">Das</button>
         </div>
-        <div class="mistake-item">
-            <span class="mistake-icon">❌</span>
-            <div>
-                <h3>Сравнение с другими</h3>
-                <p>«Посмотри, как делает Петя» — это снижает самооценку. Сравнивайте только с ним самим.</p>
-            </div>
-        </div>
-        <div class="mistake-item">
-            <span class="mistake-icon">❌</span>
-            <div>
-                <h3>Крик и наказания</h3>
-                <p>Страх разрушает доверие. Лучше объяснить причину и последствия.</p>
-            </div>
-        </div>
-        <div class="mistake-item">
-            <span class="mistake-icon">❌</span>
-            <div>
-                <h3>Игнорирование чувств</h3>
-                <p>«Нечего плакать» — ребёнок замыкается. Признавайте эмоции.</p>
-            </div>
-        </div>
+        <p id="result-message" class="result-text"></p>
     </div>
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('quotes-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('improve-screen')">Далее →</button>
-    </div>
+    <button class="my-btn" onclick="showScreen('grammatik-screen')">Назад</button>
 </div>
-<!-- ЭКРАН 7: КАК УЛУЧШИТЬ -->
-<div id="improve-screen" class="screen hidden">
-    <h2>Как улучшить отношения</h2>
-    <div class="cards">
-        <div class="card clickable" onclick="openImprove('time')">
-            <div class="card-icon">⏰</div>
-            <h3>15 минут в день</h3>
-            <p>Проводите время только с ребёнком — без телефона и ТВ.</p>
+
+<!-- ЭКРАН 8: ПРАКТИКА ПО ГРАММАТИКЕ -->
+<div id="practice-grammatik" class="screen hidden">
+    <h2>Практика: Глаголы</h2>
+    <div class="quiz-box">
+        <p class="question">Вставьте правильную форму глагола: Ich ____ nach Berlin.</p>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(this, false)">fahre</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">fliege</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">gehe</button>
         </div>
-        <div class="card clickable" onclick="openImprove('listen')">
-            <div class="card-icon">👂</div>
-            <h3>Активное слушание</h3>
-            <p>Слушайте не перебивая, переспрашивайте.</p>
+        <p id="result-message-practice" class="result-text"></p>
+    </div>
+    <button class="my-btn" onclick="showScreen('grammatik-screen')">Назад</button>
+</div>
+
+<!-- ЭКРАН 9: ТЕКСТ РАССКАЗА -->
+<div id="story-screen" class="screen hidden">
+    <h2>Meine Familie</h2>
+    <div class="quiz-box" style="text-align: left;">
+        <p style="font-size: 18px; line-height: 1.6;">
+            Ich heiße Anna. Ich bin 20 Jahre alt. Ich komme aus Deutschland. 
+            Meine Familie ist groß. Ich habe einen Vater, eine Mutter und zwei Brüder.
+            Mein Vater arbeitet als Arzt. Meine Mutter ist Lehrerin. Meine Brüder gehen zur Schule.
+        </p>
+        <button class="my-btn" onclick="showScreen('story-test')">Пройти тест по тексту</button>
+    </div>
+    <button class="my-btn" onclick="showScreen('sprechen-screen')">Назад</button>
+</div>
+
+<!-- ЭКРАН 10: ТЕСТ ПО РАССКАЗУ -->
+<div id="story-test" class="screen hidden">
+    <h2>Тест по тексту</h2>
+    <div class="quiz-box">
+        <p class="question">Сколько лет Анне?</p>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(this, false)">18</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">20</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">25</button>
         </div>
-        <div class="card clickable" onclick="openImprove('rules')">
-            <div class="card-icon">🎯</div>
-            <h3>Чёткие правила</h3>
-            <p>Дети спокойнее, когда знают границы и последствия.</p>
+        <p id="result-message-story" class="result-text"></p>
+    </div>
+    <button class="my-btn" onclick="showScreen('story-screen')">Назад к тексту</button>
+</div>
+
+<!-- ЭКРАН 11: ПРАКТИКА ПО УСТНОЙ ЧАСТИ -->
+<div id="practice-sprechen" class="screen hidden">
+    <h2>Практика: Аудирование</h2>
+    <div class="quiz-box">
+        <p class="question">Представьте, что вы слышите фразу: <b>"Ich komme aus Deutschland"</b>. Что она означает?</p>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(this, false)">Я живу в Германии</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">Я родом из Германии</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">Я еду в Германию</button>
         </div>
-        <div class="card clickable" onclick="openImprove('hugs')">
-            <div class="card-icon">🤗</div>
-            <h3>Объятия</h3>
-            <p>Тактильный контакт снижает стресс.</p>
+        <p id="result-message-practice-sprechen" class="result-text"></p>
+    </div>
+    <button class="my-btn" onclick="showScreen('sprechen-screen')">Назад</button>
+</div>
+
+<!-- ЭКРАН 12: КОНТАКТЫ -->
+<div id="contacts-screen" class="screen hidden">
+    <h2>Контакты</h2>
+    <div class="contact-card">
+        <p>Свяжитесь с нами для сотрудничества или вопросов:</p>
+        <div class="contact-item">
+            <span class="icon">📧</span>
+            <a href="mailto:info@german-forever.com">info@german-forever.com</a>
         </div>
-        <div class="card clickable" onclick="openImprove('hobby')">
-            <div class="card-icon">🌟</div>
-            <h3>Поддержка увлечений</h3>
-            <p>Интересуйтесь хобби ребёнка и разделяйте его радость.</p>
+        <div class="contact-item">
+            <span class="icon">📞</span>
+            <a href="tel:+992907100536">+992 90 710 05 36</a>
         </div>
-        <div class="card clickable" onclick="openImprove('example')">
-            <div class="card-icon">🧘</div>
-            <h3>Личный пример</h3>
-            <p>Дети копируют наше поведение.</p>
+        <div class="contact-item">
+            <span class="icon">📍</span>
+            <p>г. Худжанд, Таджикистан</p>
         </div>
+    </div>
+    <button class="my-btn" onclick="showScreen('categories-screen')">Назад</button>
+</div>
+
+<!-- ЭКРАН 13: ВНУТРИ УРОКА ЛЕКСИКИ -->
+<div id="lexik-detail-screen" class="screen hidden">
+    <h2 id="lexik-detail-title">Тема урока</h2>
+    <div class="quiz-box" style="text-align: left; max-height: 60vh; overflow-y: auto;">
+        <div id="lexik-word-list" style="margin-bottom: 20px;"></div>
     </div>
     <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('mistakes-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('quiz-screen')">Пройти тест →</button>
-    </div>
-</div>
-<!-- ЭКРАН 8: ТЕСТ -->
-<div id="quiz-screen" class="screen hidden">
-    <h2>Мини-тест</h2>
-    <div class="quiz-block" id="q1">
-        <p><strong>1. Что важно для развития в первые годы?</strong></p>
-        <button class="quiz-btn" onclick="checkAnswer('q1', true)">Тепло и забота родителей</button>
-        <button class="quiz-btn" onclick="checkAnswer('q1', false)">Дорогие игрушки</button>
-        <button class="quiz-btn" onclick="checkAnswer('q1', false)">Строгая дисциплина</button>
-    </div>
-    <div class="quiz-block" id="q2">
-        <p><strong>2. Как родители влияют на самооценку?</strong></p>
-        <button class="quiz-btn" onclick="checkAnswer('q2', false)">Не зависит от родителей</button>
-        <button class="quiz-btn" onclick="checkAnswer('q2', true)">Через поддержку и похвалу</button>
-        <button class="quiz-btn" onclick="checkAnswer('q2', false)">Только материально</button>
-    </div>
-    <div class="quiz-block" id="q3">
-        <p><strong>3. Что помогает подростку быть уверенным?</strong></p>
-        <button class="quiz-btn" onclick="checkAnswer('q3', false)">Полный контроль</button>
-        <button class="quiz-btn" onclick="checkAnswer('q3', false)">Безразличие</button>
-        <button class="quiz-btn" onclick="checkAnswer('q3', true)">Доверие и уважение границ</button>
-    </div>
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('improve-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('advice-screen')">Далее →</button>
+        <button class="my-btn" onclick="showScreen('lexik-screen')">Назад к списку</button>
+        <button class="my-btn" onclick="showScreen('lexik-test-screen')">Пройти тест</button>
     </div>
 </div>
 
-<!-- ЭКРАН 9: СОВЕТЫ -->
-<div id="advice-screen" class="screen hidden">
-    <h2>Советы родителям</h2>
-    <ul class="advice-list">
-        <li>❤️ <span>Любите безусловно — не за оценки, а просто так.</span></li>
-        <li>🗣 <span>Слушайте, не перебивая.</span></li>
-        <li>🕰 <span>Проводите время вместе без телефонов.</span></li>
-        <li>🌱 <span>Позволяйте ошибаться и учиться.</span></li>
-        <li>🙌 <span>Хвалите за усилия, а не только за результат.</span></li>
-        <li>💬 <span>Говорите о своих чувствах.</span></li>
-        <li>🤝 <span>Уважайте личное пространство.</span></li>
-        <li>🎯 <span>Будьте последовательны.</span></li>
-    </ul>
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('quiz-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('psychologists-screen')">Далее: психологи →</button>
+<!-- ЭКРАН 14: ТЕСТ ПО УРОКУ ЛЕКСИКИ -->
+<div id="lexik-test-screen" class="screen hidden">
+    <h2>Тест по уроку</h2>
+    <div class="quiz-box">
+        <p class="question" id="lexik-question">Вопрос</p>
+        <div class="options" id="lexik-options"></div>
+        <p id="result-message-lexik" class="result-text"></p>
     </div>
+    <button class="my-btn" onclick="showScreen('lexik-detail-screen')">Назад к уроку</button>
 </div>
 
-<!-- ЭКРАН 10: ПСИХОЛОГИ -->
-<div id="psychologists-screen" class="screen hidden">
-    <h2>Наши психологи</h2>
-    <p class="subtitle">Опытные специалисты, которые помогут разобраться в воспитании</p>
+<script>
+    let currentScore = 0;
+    const maxScore = 100;
+    let currentLexikWord = "";
 
-    <div class="psychologists-list">
-        <div class="psychologist-card clickable" onclick="openPsycho('anna')">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Анна Смирнова" class="psycho-photo">
-            <div class="psycho-info">
-                <h3>Анна Смирнова</h3>
-                <p><strong>Опыт:</strong> 12 лет</p>
-                <p><strong>Специализация:</strong> Детско-родительские отношения</p>
-                <p><strong>Контакты:</strong> +992 900 11 22 33 · anna.psy@mail.ru</p>
-            </div>
-        </div>
+    // БАЗА ДАННЫХ ДЛЯ ЛЕКСИКИ
+    const lexikData = [
+        { id: 1, theme: "Семья (Familie)", words: [{de: "die Mutter", ru: "мама"}, {de: "der Vater", ru: "папа"}, {de: "der Bruder", ru: "брат"}, {de: "die Schwester", ru: "сестра"}] },
+        { id: 2, theme: "Еда (Essen)", words: [{de: "das Brot", ru: "хлеб"}, {de: "der Apfel", ru: "яблоко"}, {de: "das Wasser", ru: "вода"}, {de: "der Käse", ru: "сыр"}] },
+        { id: 3, theme: "Цвета (Farben)", words: [{de: "rot", ru: "красный"}, {de: "blau", ru: "синий"}, {de: "grün", ru: "зеленый"}, {de: "gelb", ru: "желтый"}] },
+        { id: 4, theme: "Числа (Zahlen)", words: [{de: "eins", ru: "один"}, {de: "zwei", ru: "два"}, {de: "drei", ru: "три"}, {de: "vier", ru: "четыре"}] },
+        { id: 5, theme: "Животные (Tiere)", words: [{de: "der Hund", ru: "собака"}, {de: "die Katze", ru: "кошка"}, {de: "der Vogel", ru: "птица"}, {de: "das Pferd", ru: "лошадь"}] },
+        { id: 6, theme: "Дом (Haus)", words: [{de: "das Haus", ru: "дом"}, {de: "die Tür", ru: "дверь"}, {de: "das Fenster", ru: "окно"}, {de: "der Tisch", ru: "стол"}] },
+        { id: 7, theme: "Одежда (Kleidung)", words: [{de: "das Hemd", ru: "рубашка"}, {de: "die Hose", ru: "брюки"}, {de: "das Kleid", ru: "платье"}, {de: "der Schuh", ru: "ботинок"}] },
+        { id: 8, theme: "Время (Zeit)", words: [{de: "die Uhr", ru: "часы"}, {de: "der Tag", ru: "день"}, {de: "die Nacht", ru: "ночь"}, {de: "die Woche", ru: "неделя"}] },
+        { id: 9, theme: "Город (Stadt)", words: [{de: "die Stadt", ru: "город"}, {de: "die Straße", ru: "улица"}, {de: "der Park", ru: "парк"}, {de: "das Auto", ru: "машина"}] },
+        { id: 10, theme: "Погода (Wetter)", words: [{de: "die Sonne", ru: "солнце"}, {de: "der Regen", ru: "дождь"}, {de: "der Schnee", ru: "снег"}, {de: "der Wind", ru: "ветер"}] },
+        { id: 11, theme: "Школа (Schule)", words: [{de: "die Schule", ru: "школа"}, {de: "der Lehrer", ru: "учитель"}, {de: "das Buch", ru: "книга"}] },
+        { id: 12, theme: "Работа (Arbeit)", words: [{de: "die Arbeit", ru: "работа"}, {de: "der Chef", ru: "начальник"}, {de: "das Büro", ru: "офис"}] },
+        { id: 13, theme: "Спорт (Sport)", words: [{de: "der Sport", ru: "спорт"}, {de: "der Ball", ru: "мяч"}, {de: "das Spiel", ru: "игра"}] },
+        { id: 14, theme: "Техника (Technik)", words: [{de: "das Handy", ru: "телефон"}, {de: "der Computer", ru: "компьютер"}] },
+        { id: 15, theme: "Путешествия (Reisen)", words: [{de: "die Reise", ru: "поездка"}, {de: "der Zug", ru: "поезд"}, {de: "das Flugzeug", ru: "самолет"}] },
+        { id: 16, theme: "Эмоции (Gefühle)", words: [{de: "glücklich", ru: "счастливый"}, {de: "traurig", ru: "грустный"}] },
+        { id: 17, theme: "Профессии (Berufe)", words: [{de: "der Arzt", ru: "врач"}, {de: "der Lehrer", ru: "учитель"}] },
+        { id: 18, theme: "Природа (Natur)", words: [{de: "der Baum", ru: "дерево"}, {de: "die Blume", ru: "цветок"}] },
+        { id: 19, theme: "Музыка (Musik)", words: [{de: "die Musik", ru: "музыка"}, {de: "das Lied", ru: "песня"}] },
+        { id: 20, theme: "Праздники (Feste)", words: [{de: "das Fest", ru: "праздник"}, {de: "das Geschenk", ru: "подарок"}] }
+    ];
 
-        <div class="psychologist-card clickable" onclick="openPsycho('dmitry')">
-            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Дмитрий Ковалев" class="psycho-photo">
-            <div class="psycho-info">
-                <h3>Дмитрий Ковалев</h3>
-                <p><strong>Опыт:</strong> 8 лет</p>
-                <p><strong>Специализация:</strong> Подростковая психология</p>
-                <p><strong>Контакты:</strong> +992 900 22 33 44 · kovalev.psy@mail.ru</p>
-            </div>
-        </div>
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(function(screen) {
+            screen.style.display = 'none';
+        });
+        document.
+        getElementById(screenId).style.display = 'flex';
+        
+        document.querySelectorAll('.result-text').forEach(el => el.innerText = "");
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.style.backgroundColor = '';
+            btn.style.color = '';
+            btn.disabled = false;
+        });
+    }
 
-        <div class="psychologist-card clickable" onclick="openPsycho('elena')">
-            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Елена Мюллер" class="psycho-photo">
-            <div class="psycho-info">
-                <h3>Елена Мюллер</h3>
-                <p><strong>Опыт:</strong> 15 лет</p>
-                <p><strong>Специализация:</strong> Семейная терапия</p>
-                <p><strong>Контакты:</strong> +992 900 33 44 55 · muller.psy@mail.ru</p>
-            </div>
-        </div>
+    function openCategory(category) {
+        if (category === 'grammatik') {
+            showScreen('grammatik-screen');
+        } else if (category === 'sprechen') {
+            showScreen('sprechen-screen');
+        } else if (category === 'lexik') {
+            showScreen('lexik-screen');
+            const container = document.getElementById('lexik-cards');
+            if (container.innerHTML === "") {
+                lexikData.forEach(lesson => {
+                    container.innerHTML += `
+                        <div class="lesson-card">
+                            <h3>📖 Урок ${lesson.id}</h3>
+                            <p style="color: #FFCE00; font-weight: bold; margin-top: -10px;">${lesson.theme}</p>
+                            <button class="my-btn small-btn" onclick="openLexikLesson(${lesson.id})">Учить</button>
+                        </div>
+                    `;
+                });
+            }
+        }
+    }
 
-        <div class="psychologist-card clickable" onclick="openPsycho('igor')">
-            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Игорь Петров" class="psycho-photo">
-            <div class="psycho-info">
-                <h3>Игорь Петров</h3>
-                <p><strong>Опыт:</strong> 10 лет</p>
-                <p><strong>Специализация:</strong> Поведенческая терапия</p>
-                <p><strong>Контакты:</strong> +992 900 44 55 66 · petrov.psy@mail.ru</p>
-            </div>
-        </div>
+    function openLexikLesson(id) {
+        const lesson = lexikData.find(l => l.id === id);
+        if (!lesson) return;
 
-        <div class="psychologist-card clickable" onclick="openPsycho('maria')">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Мария Иванова" class="psycho-photo">
-            <div class="psycho-info">
-                <h3>Мария Иванова</h3>
-                <p><strong>Опыт:</strong> 7 лет</p>
-                <p><strong>Специализация:</strong> Раннее развитие, кризисы</p>
-                <p><strong>Контакты:</strong> +992 900 55 66 77 · ivanova.psy@mail.ru</p>
-            </div>
-        </div>
-    </div>
+        document.getElementById('lexik-detail-title').innerText = lesson.theme;
+        
+        const wordList = document.getElementById('lexik-word-list');
+        wordList.innerHTML = ""; 
+        
+        lesson.words.forEach(word => {
+            wordList.innerHTML += `
+                <div style="border-bottom: 1px solid #555; padding: 10px 0; display: flex; justify-content: space-between; font-size: 18px;">
+                    <span style="color: #FFCE00; font-weight: bold;">${word.de}</span>
+                    <span style="color: white;">${word.ru}</span>
+                </div>
+            `;
+        });
 
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('advice-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('about-screen')">Далее: о сайте →</button>
-    </div>
-</div>
-<!-- ЭКРАН 11: О САЙТЕ -->
-<div id="about-screen" class="screen hidden">
-    <h2>О сайте</h2>
+        const randomWord = lesson.words[Math.floor(Math.random() * lesson.words.length)];
+        currentLexikWord = randomWord.ru;
 
-    <div class="about-box">
-        <h3>🎯 Цель проекта</h3>
-        <p>Сайт «Как родители влияют на детей» создан, чтобы помочь родителям и будущим родителям лучше понимать, как воспитание формирует личность ребёнка.</p>
-    </div>
+        document.getElementById('lexik-question').innerHTML = `Как переводится слово <b>${randomWord.de}</b>?`;
+        
+        const optionsContainer = document.getElementById('lexik-options');
+        optionsContainer.innerHTML = "";
+        
+        let options = [randomWord.ru];
+        while(options.length < 3) {
+            let randomLesson = lexikData[Math.floor(Math.random() * lexikData.length)];
+            let randomW = randomLesson.words[Math.floor(Math.random() * randomLesson.words.length)].ru;
+            if(!options.includes(randomW)) options.push(randomW);
+        }
+        
+        options.sort(() => Math.random() - 0.5);
 
-    <div class="about-box">
-        <h3>📊 Что сделано</h3>
-        <ul>
-            <li>✅ Изучено 11 тем о влиянии родителей</li>
-            <li>✅ Собрано 6 фактов и 6 возрастов</li>
-            <li>✅ Добавлено 6 советов и 5 психологов</li>
-            <li>✅ Создан мини-тест из 3 вопросов</li>
-            <li>✅ Разработано 10 экранов с современным дизайном</li>
-        </ul>
-    </div>
+        options.forEach(opt => {
+            const isCorrect = (opt === currentLexikWord);
+            optionsContainer.innerHTML += '<button class="option-btn" onclick="checkAnswer(this, ' + isCorrect + ')">' + opt + '</button>';
+        });
 
-    <div class="about-box">
-        <h3>🛠 Разработка</h3>
-        <p><strong>Сайт создан вручную</strong> с использованием HTML, CSS и JavaScript.</p>
-        <p><strong>Целей проекта:</strong> 5 основных — выполнены все ✅</p>
-        <p><strong>Дата создания:</strong> декабрь 2026</p>
-    </div>
+        showScreen('lexik-detail-screen');
+    }
 
-    <div class="button-group">
-        <button class="my-btn secondary" onclick="showScreen('psychologists-screen')">← Назад</button>
-        <button class="my-btn" onclick="showScreen('welcome-screen')">На главную</button>
-    </div>
-</div>
+    function checkAnswer(button, isCorrect) {
+        const quizBox = button.closest('.quiz-box');
+        const message = quizBox.querySelector('.result-text');
+        const allButtons = quizBox.querySelectorAll('.option-btn');
+        allButtons.forEach(btn => btn.disabled = true);
 
-<!-- МОДАЛЬНОЕ ОКНО -->
-<div id="fact-modal" class="modal hidden">
-    <div class="modal-content">
-        <span class="modal-close" onclick="closeFact()">&times;</span>
-        <h3 id="modal-title"></h3>
-        <p id="modal-text"></p>
-        <div id="modal-grid-container"></div>
-        <div class="modal-advice" id="modal-advice">
-            <h4>💡 Советы родителям:</h4>
-            <ul id="modal-advice-list"></ul>
-        </div>
-        <button class="my-btn modal-btn" onclick="closeFact()">Закрыть</button>
-    </div>
-</div>
+        if (isCorrect) {
+            button.style.backgroundColor = "#28a745";
+            button.style.color = "white";
+            message.innerText = "Richtig! (Правильно!) 🎉 +10 XP";
+            message.style.color = "#28a745";
+            
+            if (currentScore < maxScore) {
+                currentScore += 10;
+                if (currentScore > maxScore) currentScore = maxScore;
+                
+                document.getElementById('score').innerText = currentScore;
+                
+                let percent = (currentScore / maxScore) * 100;
+                const progressBar = document.getElementById('progress-bar');
+                progressBar.style.width = percent + "%";
+                progressBar.innerText = Math.round(percent) + "%";
+                
+                if (currentScore === maxScore) {
+                    progressBar.classList.add('complete');
+                    progressBar.innerText = "Готово! 100%";
+                }
+            }
 
-<script src="script.js"></script>
+        } else {
+            button.style.backgroundColor = "#dc3545";
+            button.style.color = "white";
+            message.innerText = "Falsch. (Неправильно). 0 XP";
+            message.style.color = "#dc3545";
+            
+            allButtons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes('true')) {
+                    btn.style.backgroundColor = "#28a745";
+                    btn.style.color = "white";
+                }
+            });
+        }
+    }
+    // Показывать панель статистики на всех экранах, КРОМЕ главного
+function updateStatsVisibility() {
+const stats = document.getElementById('stats-panel');
+const welcome = document.getElementById('welcome-screen');
+
+// Если главный экран скрыт (значит, мы на другом экране) — показываем статистику
+if (welcome.classList.contains('hidden')) {
+    stats.classList.remove('hidden');
+} else {
+    stats.classList.add('hidden');
+}
+}
+
+// Запускаем проверку при каждом клике по кнопкам
+document.addEventListener('click', function() {
+setTimeout(updateStatsVisibility, 50);
+});// Показывать панель статистики на всех экранах, КРОМЕ главного
+function updateStatsVisibility() {
+const stats = document.getElementById('stats-panel');
+const welcome = document.getElementById('welcome-screen');
+
+// Если главный экран скрыт (значит, мы на другом экране) — показываем статистику
+if (welcome.classList.contains('hidden')) {
+    stats.classList.remove('hidden');
+} else {
+    stats.classList.add('hidden');
+}
+}
+function updateStatsVisibility() {
+const stats = document.getElementById('stats-panel');
+const welcome = document.getElementById('welcome-screen');
+
+if (welcome.classList.contains('hidden')) {
+    stats.classList.remove('hidden');
+} else {
+    stats.classList.add('hidden');
+}
+}
+
+// Проверяем при загрузке страницы
+updateStatsVisibility();
+
+// И при каждом клике
+document.addEventListener('click', function() {
+setTimeout(updateStatsVisibility, 100);
+});
+
+</script>
 </body>
 </html>
