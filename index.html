@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" 
+        content="width=device-width, initialscale=1.0">
+        <title>Влияние родителей на детей</title>
+        <link rel="stylesheet"
+        href="style.css">
+        </head>
+        <body>
+            
+<div class="bg-blob blob1"></div>
+<div class="bg-blob blob2"></div>
+<div class="bg-blob blob3"></div>
+
+<!-- ЭКРАН 1: ГЛАВНАЯ -->
+<div id="welcome-screen" class="screen">
+    <div class="glass-box">
+        <div class="hero-photo-wrapper">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80" alt="Семья" class="hero-photo">
+        </div>
+        <h1>Как родители влияют на детей</h1>
+        <p class="subtitle">Семья — это первая школа жизни. Узнаем, как воспитание формирует личность, характер и будущее ребёнка.</p>
+        <button class="my-btn" onclick="showScreen('facts-screen')">Узнать больше →</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 2: ФАКТЫ -->
+<div id="facts-screen" class="screen hidden">
+    <h2>Как именно влияют родители</h2>
+    <div class="cards">
+        <div class="card clickable" onclick="openFact('emotion')">
+            <div class="card-icon">🧠</div>
+            <h3>Эмоциональный интеллект</h3>
+            <p>Дети учатся распознавать и выражать эмоции, глядя на родителей.</p>
+        </div>
+        <div class="card clickable" onclick="openFact('selfesteem')">
+            <div class="card-icon">💬</div>
+            <h3>Самооценка</h3>
+            <p>Поддержка и похвала формируют уверенность в себе на всю жизнь.</p>
+        </div>
+        <div class="card clickable" onclick="openFact('study')">
+            <div class="card-icon">📚</div>
+            <h3>Отношение к учёбе</h3>
+            <p>Если родители читают и интересуются, ребёнок тоже любит знания.</p>
+        </div>
+        <div class="card clickable" onclick="openFact('social')">
+            <div class="card-icon">🤝</div>
+            <h3>Социальные навыки</h3>
+            <p>Пример общения в семье становится моделью поведения с другими.</p>
+        </div>
+        <div class="card clickable" onclick="openFact('health')">
+            <div class="card-icon">💪</div>
+            <h3>Физическое здоровье</h3>
+            <p>Привычки к спорту, питанию и режиму дня закладываются в семье.</p>
+        </div>
+        <div class="card clickable" onclick="openFact('values')">
+            <div class="card-icon">🧭</div>
+            <h3>Жизненные ценности</h3>
+            <p>Что родители считают важным — честность, доброту, трудолюбие — то и перенимает ребёнок.</p>
+        </div>
+    </div>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('welcome-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('ages-screen')">Далее →</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 3: ВОЗРАСТА -->
+<div id="ages-screen" class="screen hidden">
+    <h2>Влияние по возрастам</h2>
+    <div class="cards">
+        <div class="card clickable" onclick="openAge('age0')">
+            <div class="card-icon">👶</div>
+            <h3>0–3 года</h3>
+            <p>Формируется базовое доверие к миру. Важны тепло и забота.</p>
+        </div>
+        <div class="card clickable" onclick="openAge('age3')">
+            <div class="card-icon">🧒</div>
+            <h3>3–7 лет</h3>
+            <p>Ребёнок копирует поведение взрослых. Родители — главный пример.</p>
+        </div>
+        <div class="card clickable" onclick="openAge('age7')">
+            <div class="card-icon">👦</div>
+            <h3>7–12 лет</h3>
+            <p>Развивается самооценка и ответственность. Важна самостоятельность.</p>
+        </div>
+        <div class="card clickable" onclick="openAge('ageTeen')">
+            <div class="card-icon">🧑</div>
+            <h3>Подростки</h3>
+            <p>Нужны уважение к границам, доверие и поддержка.</p>
+        </div>
+        <div class="card clickable" onclick="openAge('age18')">
+            <div class="card-icon">🎓</div>
+            <h3>18–25 лет</h3>
+            <p>Становление взрослой личности. Поддерживайте выбор.</p>
+        </div>
+        <div class="card clickable" onclick="openAge('ageAdult')">
+            <div class="card-icon">🏡</div>
+            <h3>Взрослая жизнь</h3>
+            <p>Детский опыт влияет на свою семью и своих детей.</p>
+        </div>
+        </div>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('facts-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('plusminus-screen')">Далее →</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 4: ПЛЮСЫ И МИНУСЫ -->
+<div id="plusminus-screen" class="screen hidden">
+    <h2>Положительное и отрицательное влияние</h2>
+    <div class="two-columns">
+        <div class="column good clickable-card" onclick="openPlusMinus('support')">
+            <h3>✅ Поддержка</h3>
+            <ul>
+                <li>Ребёнок чувствует себя в безопасности</li>
+                <li>Уверенность и высокая самооценка</li>
+                <li>Умение справляться с эмоциями</li>
+                <li>Здоровые отношения с другими</li>
+                <li>Мотивация учиться и расти</li>
+            </ul>
+            <p class="click-hint">Нажми, чтобы узнать больше →</p>
+        </div>
+        <div class="column bad clickable-card" onclick="openPlusMinus('risks')">
+            <h3>⚠️ Риски</h3>
+            <ul>
+                <li>Гиперопека ограничивает самостоятельность</li>
+                <li>Постоянная критика снижает самооценку</li>
+                <li>Ссоры в семье вызывают тревожность</li>
+                <li>Равнодушие приводит к замкнутости</li>
+                <li>Чрезмерные требования — к стрессу</li>
+            </ul>
+            <p class="click-hint">Нажми, чтобы узнать больше →</p>
+        </div>
+    </div>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('ages-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('quotes-screen')">Далее →</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 5: ЦИТАТЫ -->
+<div id="quotes-screen" class="screen hidden">
+    <h2>Цитаты и исследования</h2>
+    <div class="quote-box">
+        <p class="quote-text">«Ребёнок учится тому, что видит у себя в дому: родители — пример ему»</p>
+        <p class="quote-author">— Народная мудрость</p>
+    </div>
+    <div class="quote-box">
+        <p class="quote-text">«Дети не слушают своих родителей, они наблюдают за ними»</p>
+        <p class="quote-author">— Лев Толстой</p>
+    </div>
+    <div class="fact-box">
+        <h3>📊 Интересный факт</h3>
+        <p>Дети, с которыми родители много разговаривают с рождения, к 3 годам знают в 2–3 раза больше слов.</p>
+    </div>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('plusminus-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('mistakes-screen')">Далее →</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 6: ОШИБКИ -->
+<div id="mistakes-screen" class="screen hidden">
+    <h2>Частые ошибки родителей</h2>
+    <div class="mistakes-list">
+        <div class="mistake-item">
+            <span class="mistake-icon">❌</span>
+            <div>
+                <h3>Гиперопека</h3>
+                <p>Ребёнок не учится самостоятельности. Давайте простые поручения и право выбора.</p>
+            </div>
+        </div>
+        <div class="mistake-item">
+            <span class="mistake-icon">❌</span>
+            <div>
+                <h3>Сравнение с другими</h3>
+                <p>«Посмотри, как делает Петя» — это снижает самооценку. Сравнивайте только с ним самим.</p>
+            </div>
+        </div>
+        <div class="mistake-item">
+            <span class="mistake-icon">❌</span>
+            <div>
+                <h3>Крик и наказания</h3>
+                <p>Страх разрушает доверие. Лучше объяснить причину и последствия.</p>
+            </div>
+        </div>
+        <div class="mistake-item">
+            <span class="mistake-icon">❌</span>
+            <div>
+                <h3>Игнорирование чувств</h3>
+                <p>«Нечего плакать» — ребёнок замыкается. Признавайте эмоции.</p>
+            </div>
+        </div>
+    </div>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('quotes-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('improve-screen')">Далее →</button>
+    </div>
+</div>
+<!-- ЭКРАН 7: КАК УЛУЧШИТЬ -->
+<div id="improve-screen" class="screen hidden">
+    <h2>Как улучшить отношения</h2>
+    <div class="cards">
+        <div class="card clickable" onclick="openImprove('time')">
+            <div class="card-icon">⏰</div>
+            <h3>15 минут в день</h3>
+            <p>Проводите время только с ребёнком — без телефона и ТВ.</p>
+        </div>
+        <div class="card clickable" onclick="openImprove('listen')">
+            <div class="card-icon">👂</div>
+            <h3>Активное слушание</h3>
+            <p>Слушайте не перебивая, переспрашивайте.</p>
+        </div>
+        <div class="card clickable" onclick="openImprove('rules')">
+            <div class="card-icon">🎯</div>
+            <h3>Чёткие правила</h3>
+            <p>Дети спокойнее, когда знают границы и последствия.</p>
+        </div>
+        <div class="card clickable" onclick="openImprove('hugs')">
+            <div class="card-icon">🤗</div>
+            <h3>Объятия</h3>
+            <p>Тактильный контакт снижает стресс.</p>
+        </div>
+        <div class="card clickable" onclick="openImprove('hobby')">
+            <div class="card-icon">🌟</div>
+            <h3>Поддержка увлечений</h3>
+            <p>Интересуйтесь хобби ребёнка и разделяйте его радость.</p>
+        </div>
+        <div class="card clickable" onclick="openImprove('example')">
+            <div class="card-icon">🧘</div>
+            <h3>Личный пример</h3>
+            <p>Дети копируют наше поведение.</p>
+        </div>
+    </div>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('mistakes-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('quiz-screen')">Пройти тест →</button>
+    </div>
+</div>
+<!-- ЭКРАН 8: ТЕСТ -->
+<div id="quiz-screen" class="screen hidden">
+    <h2>Мини-тест</h2>
+    <div class="quiz-block" id="q1">
+        <p><strong>1. Что важно для развития в первые годы?</strong></p>
+        <button class="quiz-btn" onclick="checkAnswer('q1', true)">Тепло и забота родителей</button>
+        <button class="quiz-btn" onclick="checkAnswer('q1', false)">Дорогие игрушки</button>
+        <button class="quiz-btn" onclick="checkAnswer('q1', false)">Строгая дисциплина</button>
+    </div>
+    <div class="quiz-block" id="q2">
+        <p><strong>2. Как родители влияют на самооценку?</strong></p>
+        <button class="quiz-btn" onclick="checkAnswer('q2', false)">Не зависит от родителей</button>
+        <button class="quiz-btn" onclick="checkAnswer('q2', true)">Через поддержку и похвалу</button>
+        <button class="quiz-btn" onclick="checkAnswer('q2', false)">Только материально</button>
+    </div>
+    <div class="quiz-block" id="q3">
+        <p><strong>3. Что помогает подростку быть уверенным?</strong></p>
+        <button class="quiz-btn" onclick="checkAnswer('q3', false)">Полный контроль</button>
+        <button class="quiz-btn" onclick="checkAnswer('q3', false)">Безразличие</button>
+        <button class="quiz-btn" onclick="checkAnswer('q3', true)">Доверие и уважение границ</button>
+    </div>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('improve-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('advice-screen')">Далее →</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 9: СОВЕТЫ -->
+<div id="advice-screen" class="screen hidden">
+    <h2>Советы родителям</h2>
+    <ul class="advice-list">
+        <li>❤️ <span>Любите безусловно — не за оценки, а просто так.</span></li>
+        <li>🗣 <span>Слушайте, не перебивая.</span></li>
+        <li>🕰 <span>Проводите время вместе без телефонов.</span></li>
+        <li>🌱 <span>Позволяйте ошибаться и учиться.</span></li>
+        <li>🙌 <span>Хвалите за усилия, а не только за результат.</span></li>
+        <li>💬 <span>Говорите о своих чувствах.</span></li>
+        <li>🤝 <span>Уважайте личное пространство.</span></li>
+        <li>🎯 <span>Будьте последовательны.</span></li>
+    </ul>
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('quiz-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('psychologists-screen')">Далее: психологи →</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 10: ПСИХОЛОГИ -->
+<div id="psychologists-screen" class="screen hidden">
+    <h2>Наши психологи</h2>
+    <p class="subtitle">Опытные специалисты, которые помогут разобраться в воспитании</p>
+
+    <div class="psychologists-list">
+        <div class="psychologist-card clickable" onclick="openPsycho('anna')">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Анна Смирнова" class="psycho-photo">
+            <div class="psycho-info">
+                <h3>Анна Смирнова</h3>
+                <p><strong>Опыт:</strong> 12 лет</p>
+                <p><strong>Специализация:</strong> Детско-родительские отношения</p>
+                <p><strong>Контакты:</strong> +992 900 11 22 33 · anna.psy@mail.ru</p>
+            </div>
+        </div>
+
+        <div class="psychologist-card clickable" onclick="openPsycho('dmitry')">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Дмитрий Ковалев" class="psycho-photo">
+            <div class="psycho-info">
+                <h3>Дмитрий Ковалев</h3>
+                <p><strong>Опыт:</strong> 8 лет</p>
+                <p><strong>Специализация:</strong> Подростковая психология</p>
+                <p><strong>Контакты:</strong> +992 900 22 33 44 · kovalev.psy@mail.ru</p>
+            </div>
+        </div>
+
+        <div class="psychologist-card clickable" onclick="openPsycho('elena')">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Елена Мюллер" class="psycho-photo">
+            <div class="psycho-info">
+                <h3>Елена Мюллер</h3>
+                <p><strong>Опыт:</strong> 15 лет</p>
+                <p><strong>Специализация:</strong> Семейная терапия</p>
+                <p><strong>Контакты:</strong> +992 900 33 44 55 · muller.psy@mail.ru</p>
+            </div>
+        </div>
+
+        <div class="psychologist-card clickable" onclick="openPsycho('igor')">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Игорь Петров" class="psycho-photo">
+            <div class="psycho-info">
+                <h3>Игорь Петров</h3>
+                <p><strong>Опыт:</strong> 10 лет</p>
+                <p><strong>Специализация:</strong> Поведенческая терапия</p>
+                <p><strong>Контакты:</strong> +992 900 44 55 66 · petrov.psy@mail.ru</p>
+            </div>
+        </div>
+
+        <div class="psychologist-card clickable" onclick="openPsycho('maria')">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Мария Иванова" class="psycho-photo">
+            <div class="psycho-info">
+                <h3>Мария Иванова</h3>
+                <p><strong>Опыт:</strong> 7 лет</p>
+                <p><strong>Специализация:</strong> Раннее развитие, кризисы</p>
+                <p><strong>Контакты:</strong> +992 900 55 66 77 · ivanova.psy@mail.ru</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('advice-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('about-screen')">Далее: о сайте →</button>
+    </div>
+</div>
+<!-- ЭКРАН 11: О САЙТЕ -->
+<div id="about-screen" class="screen hidden">
+    <h2>О сайте</h2>
+
+    <div class="about-box">
+        <h3>🎯 Цель проекта</h3>
+        <p>Сайт «Как родители влияют на детей» создан, чтобы помочь родителям и будущим родителям лучше понимать, как воспитание формирует личность ребёнка.</p>
+    </div>
+
+    <div class="about-box">
+        <h3>📊 Что сделано</h3>
+        <ul>
+            <li>✅ Изучено 11 тем о влиянии родителей</li>
+            <li>✅ Собрано 6 фактов и 6 возрастов</li>
+            <li>✅ Добавлено 6 советов и 5 психологов</li>
+            <li>✅ Создан мини-тест из 3 вопросов</li>
+            <li>✅ Разработано 10 экранов с современным дизайном</li>
+        </ul>
+    </div>
+
+    <div class="about-box">
+        <h3>🛠 Разработка</h3>
+        <p><strong>Сайт создан вручную</strong> с использованием HTML, CSS и JavaScript.</p>
+        <p><strong>Целей проекта:</strong> 5 основных — выполнены все ✅</p>
+        <p><strong>Дата создания:</strong> декабрь 2026</p>
+    </div>
+
+    <div class="button-group">
+        <button class="my-btn secondary" onclick="showScreen('psychologists-screen')">← Назад</button>
+        <button class="my-btn" onclick="showScreen('welcome-screen')">На главную</button>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div id="fact-modal" class="modal hidden">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeFact()">&times;</span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-text"></p>
+        <div id="modal-grid-container"></div>
+        <div class="modal-advice" id="modal-advice">
+            <h4>💡 Советы родителям:</h4>
+            <ul id="modal-advice-list"></ul>
+        </div>
+        <button class="my-btn modal-btn" onclick="closeFact()">Закрыть</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
